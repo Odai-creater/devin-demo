@@ -1,12 +1,18 @@
 {
   "name": "web-notification-service",
-  "version": "1.0.0",
-  "description": "A simple web notification service (on-premise)",
+  "version": "2.0.0",
+  "description": "Web notification service on AWS Lambda + API Gateway",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "deploy": "serverless deploy",
+    "remove": "serverless remove"
   },
   "dependencies": {
-    "express": "^4.18.2"
+    "express": "^4.18.2",
+    "serverless-http": "^3.2.0"
+  },
+  "devDependencies": {
+    "serverless": "^3.39.0"
   }
 }

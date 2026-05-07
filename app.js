@@ -2,14 +2,12 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 
-const PORT = process.env.PORT || 3000;
-
-// In-memory notification log (on-premise style)
+// In-memory notification store
 const notificationLog = [];
 
 // Health check
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', message: 'Notification Service is running (on-premise)' });
+  res.json({ status: 'ok', message: 'Notification Service is running on AWS Lambda' });
 });
 
 // Send a notification
@@ -37,11 +35,6 @@ app.post('/notify', (req, res) => {
 // Get all notifications
 app.get('/notifications', (req, res) => {
   res.json({ total: notificationLog.length, notifications: notificationLog });
-});
-
-// Start server (on-premise style - always running)
-app.listen(PORT, () => {
-  console.log(`Notification Service running on port ${PORT}`);
 });
 
 module.exports = app;
