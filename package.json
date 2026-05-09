@@ -1,12 +1,21 @@
 {
   "name": "web-notification-service",
-  "version": "1.0.0",
-  "description": "A simple web notification service (on-premise)",
+  "version": "2.1.0",
+  "description": "Web notification service on AWS Lambda + API Gateway",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node local.js",
+    "deploy": "serverless deploy",
+    "remove": "serverless remove"
   },
   "dependencies": {
-    "express": "^4.18.2"
+    "@aws-sdk/client-dynamodb": "^3.700.0",
+    "@aws-sdk/lib-dynamodb": "^3.700.0",
+    "express": "^4.18.2",
+    "serverless-http": "^3.2.0",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "serverless": "^3.39.0"
   }
 }

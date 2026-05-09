@@ -1,0 +1,50 @@
+service: web-notification-service
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-northeast-1
+  stage: ${opt:stage, 'prod'}
+  memorySize: 256
+  timeout: 10
+  environment:
+    NOTIFICATIONS_TABLE: ${self:service}-${sls:stage}-notifications
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:Scan
+            - dynamodb:GetItem
+            - dynamodb:Query
+          Resource:
+            - !GetAtt NotificationsTable.Arn
+
+functions:
+  app:
+    handler: handler.handler
+    events:
+      - httpApi:
+          path: /
+          method: GET
+      - httpApi:
+          path: /notify
+          method: POST
+      - httpApi:
+          path: /notifications
+          method: GET
+
+resources:
+  Resources:
+    NotificationsTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:service}-${sls:stage}-notifications
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
